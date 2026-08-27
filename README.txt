@@ -1,16 +1,17 @@
-WARM // COLD 004.6.6 — HOST-READY PWA
+WARM // COLD 004.6.7 — MOBILE LAYOUT POLISH
 
-GITHUB PAGES SETUP
-1. Create a PUBLIC GitHub repository, e.g. warm-cold.
-2. Upload index.html, manifest.webmanifest, sw.js, icon.svg, and README.txt into the repository root.
-3. Go to Settings > Pages.
-4. Source: Deploy from a branch.
-5. Branch: main. Folder: / (root). Save.
-6. GitHub will provide a link like https://YOUR-USERNAME.github.io/warm-cold/
-7. Send that same HTTPS link to iPhone, Android, and desktop testers.
+Gameplay is unchanged from 004.6.6.
 
-iPhone/iPad: open in Safari. Add to Home Screen is optional.
-Android: open in Chrome. Install/Add to Home Screen is optional.
-Desktop: open in Chrome, Edge, Firefox, or Safari.
+Changes:
+- Small iPhone portrait controls compress instead of clipping.
+- HUD cells and button labels wrap safely on narrow screens.
+- Joysticks scale down on narrow and short Safari viewports.
+- iPhone SE / short portrait view receives extra compact sizing.
+- Landscape iPhone Safari uses a narrower control rail.
+- Safe-area padding remains active for notches/home indicator.
+- Android, tablet, and desktop behavior are otherwise unchanged.
+- PWA cache version bumped to 004.6.7.
 
-Browser saves remain local to each device/browser. Portable save codes remain the cross-device transfer method.
+GitHub Pages update:
+Replace the five files in the repository root with this package's files.
+Your existing Pages URL remains unchanged.
