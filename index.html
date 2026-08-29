@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#071019">
 <meta name="format-detection" content="telephone=no">
 
-<title>WARM // COLD 004.6.7-PWA Mobile Test Build</title>
+<title>WARM // COLD 004.7.7</title>
 <style>
 :root{--bg:#071019;--p:#111c27;--p2:#172737;--line:#34506a;--txt:#eaf2f8;--mut:#93a8b9;--blue:#76c4ee;--red:#e77478;--green:#78d99b;--gold:#e2bf68}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,sans-serif}body{overscroll-behavior:none}
@@ -622,6 +622,10 @@ input,textarea,select{font-size:16px!important}
 .desktopHelp{display:none;position:fixed;right:10px;bottom:10px;z-index:1000;background:#071018e8;border:1px solid #456078;
 border-radius:7px;padding:6px 8px;color:#aac7d5;font:800 9px monospace;pointer-events:none}
 
+
+/* 004.7.4 — persistent case log + location intelligence summary */
+/* 004.7.5 — denser Vesper travel lanes + weighted fastest-route selection; investigation balance unchanged */
+.caseIntelTabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}.caseIntelTabs button{min-height:38px;font-size:10px}.caseIntelPanel{margin-top:7px}.intelLocation{background:#0b1720;border:1px solid #334d61;border-radius:9px;padding:8px;margin:6px 0}.intelLocationHead{display:flex;justify-content:space-between;gap:8px;align-items:center}.intelLocationHead b{font-size:12px}.intelCount{font:9px monospace;color:#91a8b8}.intelEvidence{border-top:1px solid #243a4b;margin-top:5px;padding-top:5px;font-size:10px;line-height:1.35}.intelEvidence .evMeta{font:8px monospace;color:#91a8b8}.evPositive{color:#b9e4c8}.evNegative{color:#efaaa2}.evNeutral{color:#d8c98c}.caseLogItem{background:#0b1720;border-left:3px solid #46657b;border-radius:5px;padding:7px 8px;margin:6px 0;font-size:10px;line-height:1.35}.caseLogItem.negative{border-left-color:#b45d55}.caseLogItem.positive{border-left-color:#5c9d73}.caseLogMeta{font:8px monospace;color:#91a8b8;margin-bottom:3px}.caseLogResult{color:#dce8ef}.caseLogEmpty{font-size:10px;color:#91a8b8;padding:7px}.caseIntelHint{font-size:9px;color:#91a8b8;margin:5px 0 2px}.timelineWrap{margin-top:8px}
 </style>
 
 
@@ -1439,7 +1443,7 @@ button,.huntStick,.huntKnob,.huntCanvas{-webkit-user-select:none!important;user-
 <meta name="apple-mobile-web-app-title" content="WARM // COLD">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 </head><body><div id="app">
-<div class="top"><h1>WARM // COLD <span class="muted">Prototype 004.6.7-PWA // CANVAS ACTION PROTOTYPE</span></h1><div><span id="pilotName" class="tag"></span><button onclick="openStore()">EQUIPMENT</button><button onclick="manualSave()">SAVE</button><button onclick="exportSaveCode()">EXPORT</button><button onclick="showCareerMenu()">MENU</button></div><div class="stats"><div class="stat"><b>CREDITS</b><span id="credits"></span></div><div class="stat"><b>REP</b><span id="rep"></span></div><div class="stat"><b>LOCATION</b><span id="where"></span></div><div class="stat"><b>TIME</b><span id="time"></span></div></div></div>
+<div class="top"><h1>WARM // COLD <span class="muted">004.7.7 // VESPER FRONTIER RECOVERY NETWORK</span></h1><div><span id="pilotName" class="tag"></span><button onclick="openStore()">EQUIPMENT</button><button onclick="manualSave()">SAVE</button><button onclick="exportSaveCode()">EXPORT</button><button onclick="showCareerMenu()">MENU</button></div><div class="stats"><div class="stat"><b>CREDITS</b><span id="credits"></span></div><div class="stat"><b>REP</b><span id="rep"></span></div><div class="stat"><b>LOCATION</b><span id="where"></span></div><div class="stat"><b>TIME</b><span id="time"></span></div></div></div>
 <main>
 <div id="iosInstallNote" class="card hidden" style="font-size:11px">
 <b>iPhone Test Mode</b><br>
@@ -1504,12 +1508,18 @@ const LOC=[
 {id:"morrow",n:"Morrow",x:84,y:77,type:"Abandoned Mining Moon",zone:"OUTER"},
 {id:"blackwake",n:"Blackwake",x:16,y:76,type:"Veyra Combine Station",zone:"SYNDICATE"}],
 ROUTES=[
-["caelia","exchange"],["caelia","dunlow"],["dunlow","meridian"],["meridian","calder"],
-["meridian","brimstone"],["brimstone","harrowgate"],["brimstone","blackwake"],
-["dunlow","khepri"],["khepri","morrow"],["khepri","blackwake"],["harrowgate","blackwake"]
+// Core and inner-system links
+["caelia","exchange"],["caelia","dunlow"],["exchange","dunlow"],
+// Cross-system pursuit lanes that remain clear of Vesper
+["caelia","brimstone"],["caelia","khepri"],["exchange","brimstone"],["exchange","khepri"],
+["dunlow","meridian"],["dunlow","calder"],["dunlow","khepri"],["dunlow","morrow"],
+// Mid / outer network
+["meridian","calder"],["meridian","brimstone"],["meridian","harrowgate"],["meridian","blackwake"],
+["calder","brimstone"],["calder","blackwake"],["brimstone","harrowgate"],["brimstone","blackwake"],
+["khepri","morrow"],["khepri","blackwake"],["harrowgate","blackwake"]
 ];
 const TEMPL=[["Rhea Voss","Smuggling / Assault",18000,6500,1,"dunlow"],["Darius Kane","Piracy",32000,14000,2,"harrowgate"],["Mira Vale","Fraud / Flight",24000,8000,2,"caelia"],["Silas Rourke","Murder / Organized Crime",52000,28000,3,"blackwake"]];
-const BASE_STATE={credits:25000,rep:50,loc:"exchange",hour:8,active:null,history:[],careerCases:0,nextRefresh:12,nextDynamicId:100,name:"Hunter",inventory:{lightArmor:1,mediumArmor:0,heavyArmor:0,taser:0,stun:0,med:0,pistol:1,smg:0,shotgun:0,rifle:0},equippedArmor:"lightArmor",equippedWeapon:"pistol"};let activeSlot=Number(WCStorage.getItem("wcActiveSlot")||0);let S=JSON.parse(JSON.stringify(BASE_STATE));function slotKey(n){return "wc00301_slot"+n}function normalizeCareer(s){s=s||JSON.parse(JSON.stringify(BASE_STATE));s.name=s.name||"Hunter";s.inventory=Object.assign({lightArmor:1,mediumArmor:0,heavyArmor:0,taser:0,stun:0,med:0,pistol:1,smg:0,shotgun:0,rifle:0},s.inventory||{});s.equippedArmor=s.equippedArmor||"lightArmor";s.equippedWeapon=s.equippedWeapon||"pistol";if(!Array.isArray(s.targetState))s.targetState=null;return s}if(activeSlot){let q=WCStorage.getItem(slotKey(activeSlot));if(q)S=normalizeCareer(JSON.parse(q))}
+const BASE_STATE={credits:25000,rep:50,loc:"exchange",hour:8,active:null,history:[],careerCases:0,nextRefresh:12,nextDynamicId:100,name:"Hunter",inventory:{lightArmor:1,mediumArmor:0,heavyArmor:0,taser:0,stun:0,med:0,pistol:1,smg:0,shotgun:0,rifle:0},equippedArmor:"lightArmor",equippedWeapon:"pistol"};let activeSlot=Number(WCStorage.getItem("wcActiveSlot")||0);let S=JSON.parse(JSON.stringify(BASE_STATE));function slotKey(n){return "wc00301_slot"+n}function normalizeCareer(s){s=(s&&typeof s==="object")?s:JSON.parse(JSON.stringify(BASE_STATE));s.name=(typeof s.name==="string"&&s.name.trim())?s.name.trim():"Hunter";s.credits=Number.isFinite(Number(s.credits))?Math.max(0,Number(s.credits)):BASE_STATE.credits;s.rep=Number.isFinite(Number(s.rep))?Math.max(0,Math.min(100,Number(s.rep))):BASE_STATE.rep;s.hour=Number.isFinite(Number(s.hour))?Math.max(0,Number(s.hour)):BASE_STATE.hour;s.careerCases=Number.isFinite(Number(s.careerCases))?Math.max(0,Number(s.careerCases)):0;s.loc=LOC.some(l=>l.id===s.loc)?s.loc:BASE_STATE.loc;s.history=Array.isArray(s.history)?s.history:[];s.active=(s.active&&s.active.id!==undefined)?s.active:null;s.inventory=Object.assign({lightArmor:1,mediumArmor:0,heavyArmor:0,taser:0,stun:0,med:0,pistol:1,smg:0,shotgun:0,rifle:0},s.inventory||{});for(const k of Object.keys(s.inventory))s.inventory[k]=Math.max(0,Number(s.inventory[k])||0);s.equippedArmor=(["lightArmor","mediumArmor","heavyArmor"].includes(s.equippedArmor)&&s.inventory[s.equippedArmor])?s.equippedArmor:"lightArmor";s.equippedWeapon=(["pistol","smg","shotgun","rifle"].includes(s.equippedWeapon)&&s.inventory[s.equippedWeapon])?s.equippedWeapon:"pistol";if(!Array.isArray(s.targetState))s.targetState=null;return s}if(activeSlot){let q=WCStorage.getItem(slotKey(activeSlot));if(q)S=normalizeCareer(JSON.parse(q))}
 let targets=TEMPL.map((t,i)=>({id:i,name:t[0],crime:t[1],alive:t[2],dead:t[3],diff:t[4],loc:t[5],status:"free",clues:[],confidence:0,lastIntelHour:null,lastConfirmedLoc:null,behavior:"normal",pressure:0,escapes:0,resurfaceAt:null,leadScores:{},lastIntel:null}));
 function restoreTargetState(){
  if(Array.isArray(S.targetState)&&S.targetState.length){
@@ -1532,6 +1542,10 @@ function restoreTargetState(){
  S.nextDynamicId=Math.max(Number(S.nextDynamicId)||100,maxId+1,100);
 }
 restoreTargetState();
+function rebuildTargetsForCareer(){
+ targets=TEMPL.map((t,i)=>({id:i,name:t[0],crime:t[1],alive:t[2],dead:t[3],diff:t[4],loc:t[5],status:"free",clues:[],confidence:0,lastIntelHour:null,lastConfirmedLoc:null,behavior:"normal",pressure:0,escapes:0,resurfaceAt:null,leadScores:{},lastIntel:null}));
+ restoreTargetState();migrate25();migrateVesperLocations();maintainBoard();
+}
 
 let SP={},G={};const covers=[{x:280,y:110,w:50,h:220},{x:510,y:400,w:200,h:40},{x:730,y:170,w:55,h:180}];
 function L(id){return LOC.find(x=>x.id===id)||LOC[0]}function T(id){return targets.find(x=>x.id===id)}
@@ -1592,7 +1606,7 @@ function profileSummary(t){
  <div class="profileCell"><b>BEHAVIOR</b>${pn.name}<br><span class="muted">${pn.desc}</span></div>
  <div class="profileCell"><b>DANGER</b><span class="profileTag ${profileDangerClass(t)}">${p.danger}</span></div>
  <div class="profileCell"><b>SUSPICION</b>${Math.round(p.suspicion)}%<br><span class="muted">${p.suspicion>=65?"ALERTED / PREPARED":p.suspicion>=35?"CAUTIOUS":"UNAWARE"}</span></div>
- <div class="profileCell"><b>LIKELY RESPONSE</b>${p.surrender>=.5?"SURRENDER / FLEE":p.aggression>=.7?"FIGHT / RESIST":"FLEE / RESIST"}</div>
+ <div class="profileCell"><b>LIKELY RESPONSE</b>${p.surrender>=.5?"SURRENDER / FLEE":p.aggression>=.7?"FIGHT / RESIST":"FLEE / RESIST"}<br><span class="muted">${targetReactionNote(t)}</span><br><span class="adaptTag ${adaptationLabel(t).cls}">${adaptationLabel(t).label}</span><div class="adaptNote">${adaptationLabel(t).note}</div></div>
  </div>`
 }
 const CAREER_RANKS=[{n:"ROOKIE",min:0},{n:"LICENSED",min:45},{n:"TRACKER",min:58},{n:"RECOVERY AGENT",min:72},{n:"HUNTER PRIME",min:88}];function careerRank(){let r=CAREER_RANKS[0];CAREER_RANKS.forEach(x=>{if(S.rep>=x.min)r=x});return r}function nextRank(){return CAREER_RANKS.find(x=>x.min>S.rep)||null}function progressionHTML(){let r=careerRank(),n=nextRank(),pct=n?Math.max(0,Math.min(100,(S.rep-r.min)/(n.min-r.min)*100)):100;return `<div id="progressPanel"><div class="terminalLabel">OPERATOR STATUS // CAREER PROGRESSION</div><div class="rankPlate">CALLSIGN <b>${S.name}</b></div><div class="rankPlate">RANK <b>${r.n}</b></div><div class="rankPlate">REP <b>${S.rep}</b></div><div class="progRow"><span>${n?"NEXT: "+n.n:"MAX LICENSE"}</span><div class="progTrack"><div class="progFill" style="width:${pct}%"></div></div><span>${n?n.min+" REP":"ACTIVE"}</span></div></div>`}const ARMOR={lightArmor:{n:"Light Armor",p:0,armor:35,speed:1.08,noise:.55,d:"Fast and quiet. Lowest protection."},mediumArmor:{n:"Medium Armor",p:8500,armor:60,speed:.96,noise:1,d:"Balanced protection, mobility and noise."},heavyArmor:{n:"Heavy Armor",p:14500,armor:90,speed:.78,noise:1.65,d:"Maximum protection. Slow and conspicuous."}};
@@ -1670,9 +1684,8 @@ function loadCareer(n){
  let q=WCStorage.getItem(slotKey(n));if(!q){renderCareerMenu();return}
  try{
    activeSlot=n;WCStorage.setItem("wcActiveSlot",n);S=normalizeCareer(JSON.parse(q));
-   // Rebuild the target array from the selected career before rendering.
-   targets=TEMPL.map((t,i)=>({id:i,name:t[0],crime:t[1],alive:t[2],dead:t[3],diff:t[4],loc:t[5],status:"free",clues:[],confidence:0,lastIntelHour:null,lastConfirmedLoc:null,behavior:"normal",pressure:0,escapes:0,resurfaceAt:null,leadScores:{},lastIntel:null}));
-   restoreTargetState();migrate25();migrateVesperLocations();maintainBoard();
+   // Rebuild target state from the selected career before rendering.
+   rebuildTargetsForCareer();
    careerScreen.classList.add("hidden");mainScreen.classList.remove("hidden");render()
  }catch(err){
    console.error("LOAD CAREER ERROR",err);careerNotice.textContent="SAVE COULD NOT BE LOADED.";careerNotice.classList.add("show");renderCareerMenu()
@@ -1713,13 +1726,13 @@ function importLegacyCareer(){
  showModal("IMPORT CAREER",`Import ${imported.name} into WARM // COLD slot ${slot}?\\n\\nThe legacy save remains untouched. The imported career will progress independently.`,[
    {label:"CANCEL"},
    {label:"IMPORT",run:()=>{
-      activeSlot=slot;WCStorage.setItem("wcActiveSlot",slot);S=imported;save();careerScreen.classList.add("hidden");render()
+      activeSlot=slot;WCStorage.setItem("wcActiveSlot",slot);S=imported;rebuildTargetsForCareer();save();careerScreen.classList.add("hidden");render()
    }}
  ])
 }
 function encodeSave(state){
  try{
-   let json=JSON.stringify({game:"WARM//COLD",version:"004.6.7-PWA",state:normalizeCareer(state)});
+   let json=JSON.stringify({game:"WARM//COLD",version:"004.7.7",state:normalizeCareer(state)});
    return btoa(unescape(encodeURIComponent(json)));
  }catch(e){return ""}
 }
@@ -1748,7 +1761,7 @@ function importSaveCode(){
  if(!slot){careerNotice.textContent="NO EMPTY SLOT. DELETE A CAREER BEFORE IMPORTING.";careerNotice.classList.add("show");return}
  showModal("IMPORT PORTABLE CAREER",`Import ${imported.name} into slot ${slot}?`,[
    {label:"CANCEL"},
-   {label:"IMPORT",run:()=>{activeSlot=slot;WCStorage.setItem("wcActiveSlot",slot);S=imported;save();careerScreen.classList.add("hidden");render()}}
+   {label:"IMPORT",run:()=>{activeSlot=slot;WCStorage.setItem("wcActiveSlot",slot);S=imported;rebuildTargetsForCareer();save();careerScreen.classList.add("hidden");render()}}
  ])
 }
 function clearSaveCode(){saveCodeInput.value=""}
@@ -1818,8 +1831,93 @@ function addLead(t,locId,amount,source,reliability="verified",note=""){
   }
   return lead;
 }
+function relativeHour(h){let age=Math.max(0,S.hour-h);return age===0?"just now":`${age} hr${age===1?"":"s"} ago`}
+function ensurePatternData(t){
+ if(!t.portHistory||!t.portHistory.length){
+   const pool=[t.homePort,...(t.frequent||[]),t.loc].filter(Boolean);
+   const uniq=[...new Set(pool)];
+   const a=uniq[0]||t.loc,b=uniq[1]||t.homePort||t.loc,c=t.loc;
+   t.portHistory=[
+     {hour:Math.max(0,S.hour-18-(Number(t.id)%5)),loc:a,kind:"DOCK"},
+     {hour:Math.max(0,S.hour-8-(Number(t.id)%3)),loc:b,kind:"DOCK"},
+     {hour:Math.max(0,S.hour-2),loc:c,kind:"DOCK"}
+   ].sort((x,y)=>x.hour-y.hour);
+ }
+ if(!t.transactionHistory||!t.transactionHistory.length){
+   const cats=["Fuel","Meal / provisions","Berth fee","Ship repair","Medical supplies","Cargo handling","Transit service"];
+   const ports=t.portHistory||[];
+   t.transactionHistory=ports.map((e,i)=>({hour:Math.max(0,e.hour-(i===ports.length-1?1:2)),loc:e.loc,category:cats[(Number(t.id)+i*2)%cats.length],amount:120+((Number(t.id)+i*173)%1800)}));
+   if(t.transactionHistory.length<3)t.transactionHistory.push({hour:Math.max(0,S.hour-14),loc:t.homePort||t.loc,category:"Meal / provisions",amount:86});
+   t.transactionHistory.sort((x,y)=>x.hour-y.hour);
+ }
+ return t;
+}
+function adaptationLevel(t){
+ const p=ensureProfile(t),d=Number(t.diff)||1;
+ if(d<2||p.suspicion<35)return 0;
+ if((p.personality==="cautious"||p.personality==="professional"||p.personality==="runner")&&p.suspicion>=65)return 2;
+ if(p.personality==="professional"&&p.suspicion>=50)return 2;
+ return 1;
+}
+function adaptationLabel(t){
+ const n=adaptationLevel(t),p=ensureProfile(t);
+ if(!n)return {label:"NORMAL EXPOSURE",cls:"",note:"No strong indication the target is actively suppressing routine activity."};
+ if(n===1)return {label:"REDUCED EXPOSURE",cls:"",note:"Investigative pressure may be changing the target's normal movement or network activity."};
+ if(p.personality==="runner")return {label:"EVASIVE MOVEMENT",cls:"hot",note:"The target is likely prioritizing rapid relocation and minimizing routine stops."};
+ if(p.personality==="cautious")return {label:"LAYING LOW",cls:"hot",note:"Routine electronic and commercial activity may become sparse while pressure remains high."};
+ if(p.personality==="professional")return {label:"COUNTER-SURVEILLANCE",cls:"hot",note:"Disciplined movement and reduced network exposure are likely; gaps in records may themselves be significant."};
+ return {label:"ALERTED",cls:"hot",note:"The target appears to be adapting behavior in response to the hunt."};
+}
+function chooseAdaptiveMove(t){
+ const p=ensureProfile(t),level=adaptationLevel(t),recent=new Set((t.clues||[]).filter(c=>c&&c.loc&&S.hour-c.hour<=8).map(c=>c.loc));
+ let choices=LOC.filter(l=>l.id!==t.loc);
+ if(level>=1&&(p.personality==="cautious"||p.personality==="professional")){
+   const quieter=choices.filter(l=>!recent.has(l.id)&&l.id!==t.homePort);
+   if(quieter.length)choices=quieter;
+ }
+ if(level>=2&&p.personality==="runner"){
+   const cur=L(t.loc);let max=-1,far=[];
+   for(const l of choices){const d=Math.hypot(cur.x-l.x,cur.y-l.y);if(d>max+4){max=d;far=[l]}else if(d>=max-4)far.push(l)}
+   if(far.length)choices=far;
+ }
+ return choices[Math.floor(Math.random()*choices.length)].id;
+}
+function recordTargetDock(t,loc){
+ ensurePatternData(t);const level=adaptationLevel(t),p=ensureProfile(t);t.shadowMoves=t.shadowMoves||0;
+ // Counter-surveillance does not fabricate records. Sophisticated targets simply leave fewer fresh traces.
+ let portChance=level===0?1:level===1?.72:(p.personality==="professional"?.34:.48);
+ let txChance=level===0?.58:level===1?.38:(p.personality==="professional"?.14:.22);
+ if(Math.random()<portChance){t.portHistory.push({hour:S.hour,loc,kind:"DOCK"});if(t.portHistory.length>8)t.portHistory=t.portHistory.slice(-8)}else t.shadowMoves++;
+ const categories=["Fuel","Meal / provisions","Berth fee","Ship repair","Cargo handling","Transit service"];
+ if(Math.random()<txChance){t.transactionHistory.push({hour:S.hour,loc,category:categories[Math.floor(Math.random()*categories.length)],amount:90+Math.floor(Math.random()*2100)});if(t.transactionHistory.length>10)t.transactionHistory=t.transactionHistory.slice(-10)}
+}
+function reliabilityLabel(r){return r==="verified"?"CONFIRMED":r==="probable"?"PROBABLE":"UNVERIFIED"}
+function reliabilityWeight(r){return r==="verified"?1:r==="probable"?.78:.45}
+function latestLeadReliability(t,id){
+  const a=(t.clues||[]).filter(c=>c.loc===id).sort((x,y)=>y.hour-x.hour);
+  return a.length?(a[0].reliability||"verified"):"unverified";
+}
+function targetReactionNote(t){
+ const p=ensureProfile(t),kind=p.personality;
+ if(p.suspicion<35)return "No detected reaction to investigative pressure.";
+ if(kind==="runner")return p.suspicion>=65?"Likely relocating rapidly and preparing to leave the system.":"Movement pattern is becoming less predictable.";
+ if(kind==="cautious")return p.suspicion>=65?"Reducing electronic activity and changing routine.":"Beginning to reduce network exposure.";
+ if(kind==="opportunist")return p.suspicion>=65?"May seek favorable terrain or allies before contact.":"Likely weighing flight against resistance.";
+ if(kind==="violent")return p.suspicion>=65?"Indicators suggest preparation for armed resistance.":"More likely to stand and fight if approached.";
+ return p.suspicion>=65?"Professional counter-hunt posture suspected; escorts and resistance more likely.":"Disciplined movement and reduced exposure detected.";
+}
+function effectiveLeadScore(t,id,raw){
+  if(!t.clues)return Math.max(0,raw||0);
+  const relevant=t.clues.filter(c=>c.loc===id&&c.credible);
+  if(!relevant.length)return Math.max(0,(raw||0)-2);
+  const newest=Math.max(...relevant.map(c=>c.hour));
+  const age=Math.max(0,S.hour-newest);
+  const decay=age<=2?0:age<=6?1:age<=12?2:3;
+  const rel=latestLeadReliability(t,id);
+  return Math.max(0,Math.round(((raw||0)-decay)*reliabilityWeight(rel)*10)/10);
+}
 function sortedLeads(t){
-  return Object.entries(t.leadScores||{}).map(([id,score])=>({id,score})).sort((a,b)=>b.score-a.score);
+  return Object.entries(t.leadScores||{}).map(([id,raw])=>({id,raw,score:effectiveLeadScore(t,id,raw)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||b.raw-a.raw);
 }
 function leadAgeLabel(t,id){
   if(!t.clues)return "";
@@ -1827,7 +1925,7 @@ function leadAgeLabel(t,id){
   if(!relevant.length)return "No verified timestamp";
   const newest=Math.max(...relevant.map(c=>c.hour));
   const age=Math.max(0,S.hour-newest);
-  const band=age<=2?"FRESH":age<=6?"RECENT":age<=12?"STALE":"COLD";return `<span class="intelAge age-${band.toLowerCase()}">${band}</span> • ${age===0?"current":`${age} hr${age===1?"":"s"} old`}`;
+  const band=age<=2?"FRESH":age<=6?"RECENT":age<=12?"STALE":"COLD";const rel=latestLeadReliability(t,id);return `<span class="intelAge age-${band.toLowerCase()}">${band}</span> • ${reliabilityLabel(rel)} • ${age===0?"current":`${age} hr${age===1?"":"s"} old`}`;
 }
 function confidenceWord(score){
   if(score>=5)return "HIGH";
@@ -1864,6 +1962,20 @@ function tick(h=1,mode="normal"){
      let moveChance=(t.behavior==="normal"?.055:t.behavior==="cautious"?.11:.20)+prof.flight*.045+prof.suspicion/100*.065;
      let escapeChance=t.behavior==="flight" ? .025+prof.flight*.045+prof.suspicion/100*.035+t.diff*.008 : 0;
 
+     // Personality-specific reactions: pressure changes how the fugitive behaves, not just the odds.
+     if(prof.suspicion>=35){
+       if(prof.personality==="runner") moveChance*=1.35;
+       if(prof.personality==="cautious"&&mode==="intel") moveChance*=1.18;
+       if(prof.personality==="opportunist"&&prof.suspicion>=65) prof.aggression=Math.min(.95,prof.aggression+.015);
+       if(prof.personality==="violent"&&prof.suspicion>=65){prof.prepared=true;prof.aggression=Math.min(.98,prof.aggression+.02);}
+       if(prof.personality==="professional"&&prof.suspicion>=65){prof.prepared=true;prof.escortBase=Math.max(1,prof.escortBase);moveChance*=1.12;}
+     }
+     const adapt=adaptationLevel(t);t.adaptationNoted=t.adaptationNoted||0;
+     if(adapt>t.adaptationNoted){
+       t.adaptationNoted=adapt;const a=adaptationLabel(t);
+       S.history.push({hour:S.hour,type:"case",text:`Behavioral assessment: ${t.name} — ${a.label}. ${a.note}`});
+     }
+
      // Gathering intel consumes time, but should not make every useful action obsolete.
      if(mode==="intel"){moveChance*=.38;escapeChance*=.25}
      if(mode==="travel"){moveChance*=.72;escapeChance*=.55}
@@ -1871,8 +1983,7 @@ function tick(h=1,mode="normal"){
      if(mode==="intercept"){moveChance=0;escapeChance=0}
 
      if(Math.random()<moveChance){
-       let choices=LOC.filter(l=>l.id!==t.loc);
-       let old=t.loc;t.loc=choices[Math.floor(Math.random()*choices.length)].id;
+       let old=t.loc;t.loc=chooseAdaptiveMove(t);recordTargetDock(t,t.loc);
        S.history.push({hour:S.hour,type:"movement",text:`New movement indicators suggest ${t.name} may have departed ${L(old).n}.`});
      }
      if(Math.random()<escapeChance){
@@ -1932,6 +2043,47 @@ function renderReputation(){
  <div class="repExplain">${tier.desc}</div>
  <div class="repExplain">Reputation affects contract payout and, at low standing, some source actions may require additional time. Basic contracts and recovery opportunities always remain available.</div></div>`;
 }
+function caseEntryReliability(c){return reliabilityLabel((c&&c.reliability)||((c&&c.credible) ? "verified":"unverified"))}
+function caseEntryAge(c){return Math.max(0,S.hour-(c.hour||S.hour))}
+function caseLogHTML(t){
+ let items=(t.clues||[]).slice().reverse();
+ if(!items.length)return '<div class="caseLogEmpty">No investigative activity recorded.</div>';
+ return items.map(c=>{
+   if(typeof c==="string")return `<div class="caseLogItem"><div class="caseLogResult">${c}</div></div>`;
+   let neg=/negative|no sign|no recent|not located|no visual/i.test(c.text||"");
+   let pos=/confirmed|locate|places|consistent|docking|transaction|latest/i.test(c.text||"")&&!neg;
+   let cls=neg?"negative":pos?"positive":"";
+   let where=c.actionLoc?L(c.actionLoc).n:(c.loc?L(c.loc).n:"Remote");
+   let cost=c.timeCost!=null?` • ${c.timeCost} hr`:"";
+   let exposure=c.exposure?` • ${c.exposure} exposure`:"";
+   return `<div class="caseLogItem ${cls}"><div class="caseLogMeta">${("0"+((c.hour||0)%24)).slice(-2)}:00 • ${c.source||"Case Note"} • ${where}${cost}${exposure} • ${caseEntryReliability(c)} • ${caseEntryAge(c)} hr old</div><div class="caseLogResult">${c.text||"Case entry recorded."}</div></div>`;
+ }).join("");
+}
+function currentIntelHTML(t){
+ let by={};
+ (t.clues||[]).forEach(c=>{
+   if(!c||typeof c==="string"||!c.loc)return;
+   (by[c.loc]||(by[c.loc]=[])).push(c);
+ });
+ let ids=Object.keys(by);
+ if(!ids.length)return '<div class="caseLogEmpty">No location-specific intelligence developed yet.</div>';
+ ids.sort((a,b)=>{
+   let aa=Math.max(...by[a].map(c=>c.hour||0)),bb=Math.max(...by[b].map(c=>c.hour||0));return bb-aa;
+ });
+ return ids.map(id=>{
+   let ev=by[id].slice().sort((a,b)=>(b.hour||0)-(a.hour||0));
+   let body=ev.slice(0,6).map(c=>{
+     let neg=/negative|no sign|no recent|not located|no visual/i.test(c.text||"");
+     let cls=neg?"evNegative":((c.reliability||"")==="verified"?"evPositive":"evNeutral");
+     return `<div class="intelEvidence ${cls}"><div class="evMeta">${caseEntryReliability(c)} • ${caseEntryAge(c)} hr old • ${c.source||"Case Note"}</div>${c.text||""}</div>`;
+   }).join("");
+   return `<div class="intelLocation"><div class="intelLocationHead"><b>${L(id).n}</b><span class="intelCount">${ev.length} RECORD${ev.length===1?"":"S"}</span></div>${body}</div>`;
+ }).join("");
+}
+function showCaseIntel(which){
+ let log=document.getElementById("caseLogPanel"),intel=document.getElementById("currentIntelPanel");
+ if(!log||!intel)return;log.classList.toggle("hidden",which!=="log");intel.classList.toggle("hidden",which!=="intel");
+}
 function renderCase(){
  if(!S.active){casefile.innerHTML='<span class="muted">No active case.</span>';return}
  let t=T(S.active.id);
@@ -1939,31 +2091,19 @@ function renderCase(){
  let b=behaviorInfo(t),leads=sortedLeads(t),best=leads[0];
  let bestLoc=best?L(best.id).n:"Unknown",bestScore=best?best.score:0;
  let latest=t.lastIntel;
- let newIntel=latest?`<div class="intelFlash"><b>NEWEST INTEL</b><br>${("0"+(latest.hour%24)).slice(-2)}:00 • ${latest.source}<br>${latest.note||"Lead updated."}
- <div class="delta ${latest.amount>0?"up":"neutral"}">Assessment: ${L(latest.loc).n} ${latest.amount>0?"↑":"—"}</div></div>`:"";
-
- let leadHtml=leads.slice(0,3).map(x=>`<div class="leadCard">
-   <div class="leadTop"><span class="leadLoc">${L(x.id).n}</span><span class="leadScore">${confidenceWord(x.score)} • ${x.score} pts</span></div>
-   <div class="leadMeta">${leadAgeLabel(t,x.id)}</div>
- </div>`).join("")||'<div class="muted">No location assessment developed yet.</div>';
-
- let timeline=(t.clues||[]).slice().reverse().map((c,i)=>`<div class="timelineItem ${i===0?"newIntel":""}">${typeof c==="string"?c:`${("0"+(c.hour%24)).slice(-2)}:00 • ${c.source}<br>${c.text}`}</div>`).join("");
-
+ let newIntel=latest?`<div class="intelFlash"><b>NEWEST INTEL</b><br>${("0"+(latest.hour%24)).slice(-2)}:00 • ${latest.source} • ${reliabilityLabel(latest.reliability||"verified")}<br>${latest.note||"Lead updated."}<div class="delta ${latest.amount>0?"up":"neutral"}">Assessment: ${L(latest.loc).n} ${latest.amount>0?"↑":"—"}</div></div>`:"";
+ let leadHtml=leads.slice(0,3).map(x=>`<div class="leadCard"><div class="leadTop"><span class="leadLoc">${L(x.id).n}</span><span class="leadScore">${confidenceWord(x.score)} • ${x.score} pts</span></div><div class="leadMeta">${leadAgeLabel(t,x.id)}</div></div>`).join("")||'<div class="muted">No location assessment developed yet.</div>';
  const packetAge=Math.max(0,S.hour-((t.clues&&t.clues[0]&&t.clues[0].hour)||S.hour));
  const home=t.homePort||(["caelia","dunlow","meridian","exchange","harrowgate"][Number(t.id)%5]);
  const frequent=t.frequent||(["dunlow","meridian","harrowgate","brimstone","blackwake"].filter(x=>x!==home).slice(Number(t.id)%3,Number(t.id)%3+2));
  casefile.innerHTML=`<b>${t.name}</b> — ${t.crime}
  <div class="leadCard"><div class="leadTop"><span class="leadLoc">CONTRACT DOSSIER</span><span class="leadScore">RISK ${"★".repeat(t.diff)}</span></div><div class="leadMeta">Last known: ${L((t.clues&&t.clues[0]&&t.clues[0].loc)||t.loc).n} • ${packetAge} hr old<br>Home port: ${L(home).n}<br>Frequented: ${frequent.map(x=>L(x).n).join(" • ")}</div></div>
- <div class="assessment">
-   <div class="assessBox"><b>CURRENT ASSESSMENT</b><div class="assessLoc">${bestLoc}</div><div class="confidence">${confidenceWord(bestScore)} CONFIDENCE</div></div>
-   <div class="assessBox"><b>TARGET BEHAVIOR</b><span class="behaviorBadge ${b.cls}">${b.label}</span><div class="muted">${b.desc}</div></div>
- </div>
- ${newIntel}
- ${profileSummary(t)}
+ <div class="assessment"><div class="assessBox"><b>CURRENT ASSESSMENT</b><div class="assessLoc">${bestLoc}</div><div class="confidence">${confidenceWord(bestScore)} CONFIDENCE</div></div><div class="assessBox"><b>TARGET BEHAVIOR</b><span class="behaviorBadge ${b.cls}">${b.label}</span><div class="muted">${b.desc}</div></div></div>
+ ${newIntel}${profileSummary(t)}
  <div><b style="font-size:11px">Competing Leads</b>${leadHtml}</div>
+ <div style="margin-top:10px"><b style="font-size:11px">RECORDS</b><div class="caseIntelHint">Persistent case records grouped by location. Use them to compare confirmed history, human-source reporting, field results, and negative searches.</div><div class="caseIntelPanel">${currentIntelHTML(t)}</div></div>
  <div class="row caseAction"><button id="caseDropBtn">Drop Case</button><button id="caseInterceptBtn" class="primary">Search / Attempt Intercept Here</button></div>
- <div class="muted">Search location: ${L(S.loc).n}. Attempting contact costs 1 hour and does not confirm whether the target is present.</div>
- <div class="timelineWrap"><button class="timelineToggle" onclick="toggleTimeline()">Case Timeline ▾</button><div id="timeline" class="timeline hidden">${timeline||'<span class="muted">No timeline entries.</span>'}</div></div>`;
+ <div class="muted">Search location: ${L(S.loc).n}. A field search costs 1 hour. Negative searches are retained in the case record so you can compare them against older leads.</div>`;
  bindCaseControls();
 }
 function bindCaseControls(){
@@ -1999,23 +2139,35 @@ function bindCaseControls(){
  });
 }
 function toggleTimeline(){let x=document.getElementById("timeline");if(x)x.classList.toggle("hidden")}
+function informantCost(t){return 500+(t.diff||1)*250}
+function informantReliability(t){
+ let score=S.rep-(t.diff||1)*7;
+ if(score>=58)return "probable";
+ return "unverified";
+}
+function informantReady(t){return !t.informantCooldownUntil||S.hour>=t.informantCooldownUntil}
 function renderInvestigation(){
  if(!S.active||!T(S.active.id)){if(S.active)S.active=null;investigation.innerHTML='<span class="muted">Open a case to begin investigating.</span>';return}
- let extra=repTier().time;
- investigation.innerHTML=`<div class="muted">Intelligence ages while you work and travel. Remote checks are discreet; field work is stronger but creates more exposure.</div>
+ let t=T(S.active.id),extra=repTier().time,cost=informantCost(t),ready=informantReady(t),rel=reliabilityLabel(informantReliability(t));
+ let informantState=ready?`${2+extra} hr • MODERATE exposure • ${money(cost)} • expected ${rel}`:`SOURCE UNAVAILABLE • try again in ${Math.max(1,t.informantCooldownUntil-S.hour)} hr`;
+ investigation.innerHTML=`<div class="muted">Choose an action for the question you need answered. Records provide historical facts; field work is better for confirming whether the target is still there. Every action costs time, allowing older intelligence to age.</div>
  <div class="investGroup"><div class="investLabel">REMOTE INVESTIGATION</div><div class="row">
- <button onclick="investigate('records')">Vessel / Port Records<br><small>${1+extra} hr</small></button>
- <button onclick="investigate('network')">Network / Transactions<br><small>${3+extra} hr</small></button></div></div>
+ <button onclick="investigate('records')"><b>VESSEL / PORT LOGS</b><br><small>USE: Where has the ship docked?</small><br><small>${1+extra} hr • LOW exposure • returns latest + prior docking records</small></button>
+ <button onclick="investigate('network')"><b>TRANSACTION HISTORY</b><br><small>USE: What route or activity pattern is emerging?</small><br><small>${3+extra} hr • LOW–MODERATE exposure • returns latest + prior purchases</small></button></div></div>
  <div class="investGroup"><div class="investLabel">FIELD INVESTIGATION // ${L(S.loc).n.toUpperCase()}</div><div class="row">
- <button onclick="investigate('camera')">Local Surveillance<br><small>${2+extra} hr</small></button>
- <button onclick="investigate('contact')">Question Contacts<br><small>${2+extra} hr</small></button>
- <button onclick="investigate('bribe')">Pay Informant<br><small>1 hr • 500 cr</small></button></div></div>`;
+ <button onclick="investigate('camera')"><b>LOCAL SURVEILLANCE</b><br><small>USE: Is the target / vessel here now or recently?</small><br><small>${2+extra} hr • MODERATE exposure • can confirm presence or a negative result</small></button>
+ <button onclick="investigate('contact')"><b>QUESTION CONTACTS</b><br><small>USE: Where might the target have gone next?</small><br><small>${2+extra} hr • MODERATE exposure • develops pattern leads; may be unverified</small></button></div></div>
+ <div class="investGroup"><div class="investLabel">HUMAN SOURCE</div><div class="row">
+ <button ${ready?"":"disabled"} onclick="investigate('informant')"><b>CONTACT INFORMANT</b><br><small>USE: Break a cold or conflicting lead with paid street-level intelligence.</small><br><small>${informantState}</small></button></div>
+ <div class="muted" style="margin-top:5px">Informants are optional. They cost credits, consume time, and may provide indirect or older information rather than a current location. Reputation affects expected source quality.</div></div>
+ <div class="intelFlash"><b>INVESTIGATIVE TRADEOFF</b><br><span class="muted">Remote records are safer and factual but may already be old. Field methods can confirm whether a lead is operationally useful but create more pressure. Human sources can help when normal records stall, but their reporting must be compared against the case record. Higher-risk or sophisticated fugitives may reduce normal port and transaction exposure when pressure rises; missing fresh activity can itself be meaningful.</span></div>`;
 }
 function accept(id){
  S.active={id};S.careerCases++;
  let t=T(id);t.status="active";t.expiresAt=null;t.behavior="normal";t.pressure=0;ensureProfile(t).suspicion=0;ensureProfile(t).prepared=false;t.clues=[];t.confidence=0;t.leadScores={};t.lastIntel=null;
  t.homePort=["caelia","dunlow","meridian","exchange","harrowgate"][Number(t.id)%5];t.frequent=["dunlow","meridian","harrowgate","brimstone","blackwake"].filter(x=>x!==t.homePort).slice(Number(t.id)%3,Number(t.id)%3+2);
- let c={hour:S.hour,source:"Contract Dossier",text:`Last confirmed location: ${L(t.loc).n}. Registered home port: ${L(t.homePort).n}.`,loc:t.loc,credible:true};
+ t.portHistory=[];t.transactionHistory=[];t.informantCooldownUntil=0;t.informantUses=0;t.shadowMoves=0;t.adaptationNoted=0;ensurePatternData(t);
+ let c={hour:S.hour,source:"Contract Dossier",text:`Last confirmed location: ${L(t.loc).n}. Registered home port: ${L(t.homePort).n}.`,loc:t.loc,credible:true,reliability:"verified",timeCost:0,exposure:"NONE",actionLoc:t.loc};
  t.clues.push(c);addLead(t,t.loc,1,"Warrant Packet","verified",c.text);save();render()
 }
 function dropCase(){
@@ -2024,9 +2176,27 @@ function dropCase(){
 }
 function travelHours(a,b){const A=L(a),B=L(b),d=Math.hypot(A.x-B.x,A.y-B.y);return Math.max(1,Math.min(8,Math.round(d/13)))}
 function routePath(start,end){
- const adj={};LOC.forEach(l=>adj[l.id]=[]);ROUTES.forEach(([a,b])=>{adj[a].push(b);adj[b].push(a)});
- const q=[[start]],seen=new Set([start]);while(q.length){const p=q.shift(),n=p[p.length-1];if(n===end)return p;
- for(const x of adj[n]||[])if(!seen.has(x)){seen.add(x);q.push([...p,x])}}return [start,end]
+ // 004.7.7 stabilization: retain fastest legal lane sequence rather than fewest hops.
+ // This makes added cross-links useful during a pursuit while preserving geography.
+ const adj={};LOC.forEach(l=>adj[l.id]=[]);
+ ROUTES.forEach(([a,b])=>{
+   const h=travelHours(a,b);adj[a].push({id:b,h});adj[b].push({id:a,h});
+ });
+ const dist={},prev={},open=new Set(LOC.map(l=>l.id));
+ LOC.forEach(l=>dist[l.id]=Infinity);dist[start]=0;
+ while(open.size){
+   let u=null,best=Infinity;
+   for(const id of open)if(dist[id]<best){best=dist[id];u=id}
+   if(u===null)break;open.delete(u);if(u===end)break;
+   for(const edge of adj[u]||[]){
+     if(!open.has(edge.id))continue;
+     const alt=dist[u]+edge.h;
+     if(alt<dist[edge.id]){dist[edge.id]=alt;prev[edge.id]=u}
+   }
+ }
+ if(!isFinite(dist[end]))return [start,end];
+ const path=[];let cur=end;while(cur!==undefined){path.unshift(cur);if(cur===start)break;cur=prev[cur]}
+ return path[0]===start?path:[start,end]
 }
 let traveling=false,travelPath=null,travelVisualPos=null;
 function travel(id){
@@ -2050,51 +2220,78 @@ function travel(id){
 }
 function investigate(type){
  if(!S.active)return;
- let t=T(S.active.id),here=L(S.loc).n,msg,leadLoc=null,amt=0,credible=true,source="",timeCost=0;
- let extra=repTier().time;
+ let t=T(S.active.id),here=L(S.loc).n,msg,leadLoc=null,amt=0,source="",timeCost=0;
+ let extra=repTier().time;ensurePatternData(t);
 
  if(type==="records"){
-   timeCost=1+extra;source="Docking Records";tick(timeCost,"intel");if(!S.active){render();return}
-   t=T(S.active.id);
-   let actual=L(t.loc).n;leadLoc=t.loc;amt=1;
-   msg=S.loc===t.loc?`Suspect vessel is currently registered at ${here}.`:`No current berth at ${here}; traffic records indicate movement toward ${actual}.`;
- }
- if(type==="camera"){
-   timeCost=2+extra;source="Surveillance";tick(timeCost,"intel");if(!S.active){render();return}
-   t=T(S.active.id);
-   let actual=L(t.loc).n;leadLoc=t.loc;amt=2;
-   msg=S.loc===t.loc?`Recent imagery places ${t.name} at ${here}.`:`No current visual at ${here}; archived footage supports movement toward ${actual}.`;
- }
- if(type==="contact"){
-   timeCost=2+extra;source="Human Source";tick(timeCost,"intel");if(!S.active){render();return}
-   t=T(S.active.id);
-   let actual=L(t.loc).n;
-   if(Math.random()<.22){
-     let wrong=LOC.filter(x=>x.id!==t.loc)[Math.floor(Math.random()*(LOC.length-1))];
-     leadLoc=wrong.id;amt=1;credible=false;
-     msg=`A dockworker claims ${t.name} was headed for ${wrong.n}. Source reliability is uncertain.`;
-   }else{
-     leadLoc=t.loc;amt=1;
-     msg=`A local contact reports ${t.name} was asking about passage toward ${actual}.`;
-   }
+   timeCost=1+extra;source="Vessel / Port Records";tick(timeCost,"intel");if(!S.active){render();return}
+   t=T(S.active.id);ensurePatternData(t);
+   const logs=[...(t.portHistory||[])].sort((a,b)=>b.hour-a.hour).slice(0,3);
+   const latest=logs[0]||{hour:S.hour-2,loc:t.loc};leadLoc=latest.loc;amt=2;
+   msg=`PORT AUTHORITY RETURN // Last recorded docking: ${L(latest.loc).n} (${relativeHour(latest.hour)}).`+
+     (logs.slice(1).length?` Prior dockings: ${logs.slice(1).map(e=>`${L(e.loc).n} (${relativeHour(e.hour)})`).join(" • ")}.`:"")+
+     ` Docking entries are CONFIRMED historical records; they do not prove the vessel is still present.`+
+     (adaptationLevel(t)>0&&S.hour-latest.hour>=4?` NOTE: No newer registered docking activity appears in the return despite elevated investigative pressure. This may indicate reduced exposure or use of less-visible transit.`:``);
  }
  if(type==="network"){
    timeCost=3+extra;source="Transaction Trace";tick(timeCost,"intel");if(!S.active){render();return}
-   t=T(S.active.id);leadLoc=t.loc;amt=2;msg=`A recent transaction tied to a known associate was processed at ${L(t.loc).n}.`;
+   t=T(S.active.id);ensurePatternData(t);
+   const tx=[...(t.transactionHistory||[])].sort((a,b)=>b.hour-a.hour).slice(0,4);
+   const latest=tx[0]||{hour:S.hour-3,loc:t.loc,category:"Fuel",amount:400};leadLoc=latest.loc;amt=2;
+   msg=`FINANCIAL TRACE // Latest: ${latest.category} at ${L(latest.loc).n} (${relativeHour(latest.hour)}).`+
+     (tx.slice(1).length?` Previous: ${tx.slice(1).map(e=>`${e.category} — ${L(e.loc).n} (${relativeHour(e.hour)})`).join(" • ")}.`:"")+
+     ` Transactions are CONFIRMED events tied to the target network, but target presence at the point of sale is assessed as PROBABLE.`+
+     (adaptationLevel(t)>0&&S.hour-latest.hour>=5?` NOTE: Normal transaction activity has gone quiet. A gap is not a location fix, but may indicate the target is deliberately reducing network exposure.`:``);
  }
- if(type==="bribe"){
-   if(S.credits<500){showModal("INSUFFICIENT FUNDS","A local source wants 500 credits up front.",[{label:"CLOSE"}]);return}
-   S.credits-=500;timeCost=1;source="Paid Informant";tick(1,"intel");if(!S.active){render();return}t=T(S.active.id);
-   const prof=ensureProfile(t),lieChance=Math.max(.08,.38-S.rep*.004)+(prof.prepared?.12:0);
-   if(Math.random()<lieChance){let wrong=LOC.filter(x=>x.id!==t.loc)[Math.floor(Math.random()*(LOC.length-1))];leadLoc=wrong.id;amt=2;credible=false;msg=`A paid source insists ${t.name} was seen moving toward ${wrong.n}. Reliability cannot be verified.`;addSuspicion(t,14,"informant exposure")}
-   else{leadLoc=t.loc;amt=2;msg=`A paid source reports recent contact placing ${t.name} near ${L(t.loc).n}.`;addSuspicion(t,7,"informant inquiry")}
+ if(type==="camera"){
+   timeCost=2+extra;source="Local Surveillance";tick(timeCost,"intel");if(!S.active){render();return}
+   t=T(S.active.id);
+   if(S.loc===t.loc){leadLoc=S.loc;amt=3;msg=`LOCAL SURVEILLANCE // Recent imagery places ${t.name}'s vessel at ${here}. CONFIRMED field intelligence; current presence is strongly supported.`;}
+   else{leadLoc=S.loc;amt=-2;msg=`LOCAL SURVEILLANCE // Negative at ${here}. No recent image of ${t.name} or the suspect vessel was located. This weakens ${here} as a current lead but does not establish where the target went.`;}
+ }
+ if(type==="contact"){
+   timeCost=2+extra;source="Local Contacts";tick(timeCost,"intel");if(!S.active){render();return}
+   t=T(S.active.id);
+   if(S.loc===t.loc){leadLoc=S.loc;amt=2;msg=`LOCAL CONTACTS // Multiple observations are consistent with ${t.name} recently operating around ${here}. PROBABLE field intelligence.`;}
+   else{
+     const pattern=[...(t.portHistory||[])].sort((a,b)=>b.hour-a.hour).map(e=>e.loc);
+     const choices=[t.loc,...pattern,t.homePort,...(t.frequent||[])].filter(x=>x&&x!==S.loc);
+     leadLoc=choices[Math.floor(Math.random()*Math.min(choices.length,4))]||t.loc;amt=1;
+     msg=`LOCAL CONTACTS // No recent sighting at ${here}. Conversations point toward ${L(leadLoc).n} as a possible next stop. UNVERIFIED human-source lead; use records or field confirmation before treating it as current.`;
+   }
+ }
+ if(type==="informant"){
+   if(!informantReady(t)){render();return}
+   const fee=informantCost(t);
+   if(S.credits<fee){showModal("INSUFFICIENT CREDITS",`The source wants ${money(fee)} for this contact.`,[{label:"OK"}]);return}
+   S.credits-=fee;timeCost=2+extra;source="Paid Informant";tick(timeCost,"intel");if(!S.active){render();return}
+   t=T(S.active.id);ensurePatternData(t);t.informantUses=(t.informantUses||0)+1;t.informantCooldownUntil=S.hour+5;
+   const rel=informantReliability(t);
+   const ports=[...(t.portHistory||[])].sort((a,b)=>b.hour-a.hour);
+   const tx=[...(t.transactionHistory||[])].sort((a,b)=>b.hour-a.hour);
+   // No deliberate misinformation in this foundation pass. Lower-quality sources report truthful but indirect/older activity.
+   if(rel==="probable"){
+     leadLoc=t.loc;amt=2;
+     msg=`INFORMANT REPORT // A paid source reports ${t.name}'s network has recent activity connected to ${L(leadLoc).n}. The source cannot confirm the target is physically present. PROBABLE human-source intelligence; corroborate before committing.`;
+   }else{
+     const evidence=[ports[0],tx[0]].filter(Boolean).sort((a,b)=>(b.hour||0)-(a.hour||0));
+     const e=evidence[0];leadLoc=(e&&e.loc)||t.homePort||t.loc;amt=1;
+     msg=`INFORMANT REPORT // A paid source independently confirms recent activity tied to ${L(leadLoc).n}, but cannot establish whether ${t.name} remains there. UNVERIFIED human-source intelligence; compare against port, transaction, or field records.`;
+   }
  }
 
- let clue={hour:S.hour,source,text:msg,loc:leadLoc,credible};
+ let reliability=type==="records"?"verified":type==="camera"?"verified":type==="network"?"probable":type==="informant"?informantReliability(t):(S.loc===t.loc?"probable":"unverified");
+ let exposure=type==="records"?"LOW":type==="network"?"LOW–MODERATE":type==="informant"?"MODERATE":"MODERATE";
+ let clue={hour:S.hour,source,text:msg,loc:leadLoc,credible:reliability!=="unverified",reliability,timeCost,exposure,actionLoc:(type==="records"||type==="network")?null:S.loc};
  t.clues.push(clue);
- if(credible)addLead(t,leadLoc,amt,source,"verified",msg);
- else{t.leadScores[leadLoc]=(t.leadScores[leadLoc]||0)+amt; t.lastIntel={hour:S.hour,loc:leadLoc,amount:amt,source,reliability:"unverified",note:msg}}
- t.pressure+=type==="network"?7:type==="camera"?5:type==="bribe"?6:3;if(type!=="bribe")addSuspicion(t,type==="camera"?12:type==="contact"?8:type==="records"?3:5,type);
+ if(amt>0)addLead(t,leadLoc,amt,source,reliability,msg);
+ else{
+   t.leadScores[leadLoc]=Math.max(0,(t.leadScores[leadLoc]||0)+amt);
+   t.lastIntel={hour:S.hour,loc:leadLoc,amount:amt,source,reliability:"verified",note:msg};
+ }
+ // Consequences are intentionally predictable by category: remote records create little pressure; field work creates more.
+ t.pressure+=type==="network"?4:type==="camera"?5:type==="contact"?4:type==="informant"?3:1;
+ addSuspicion(t,type==="camera"?10:type==="contact"?8:type==="informant"?5:type==="records"?1:3,type);
  save();render()
 }
 function attemptIntercept(){
@@ -2107,7 +2304,7 @@ function attemptIntercept(){
 
  if(searchedLoc===targetLoc){
    let msg=`Search teams at ${searched} locate the fugitive's vessel. Visual contact established — initiating pursuit.`;
-   t.clues.push({hour:S.hour,source:"Field Search",text:msg,loc:t.loc,credible:true});
+   t.clues.push({hour:S.hour,source:"Field Search",text:msg,loc:t.loc,credible:true,reliability:"verified",timeCost:1,exposure:"HIGH",actionLoc:searchedLoc});
    addLead(t,t.loc,2,"Field Search","verified",msg);
    save();
    try{intercept()}
@@ -2125,7 +2322,7 @@ function attemptIntercept(){
    }
  }else{
    let msg=`SEARCH COMPLETE — ${searched} is negative. No sign of ${t.name} or the suspect vessel.`;
-   t.clues.push({hour:S.hour,source:"Field Search",text:msg,loc:S.loc,credible:true});
+   t.clues.push({hour:S.hour,source:"Field Search",text:msg,loc:S.loc,credible:true,reliability:"verified",timeCost:1,exposure:"HIGH",actionLoc:searchedLoc});
    t.leadScores[searchedLoc]=Math.max(0,(t.leadScores[searchedLoc]||0)-2);
    t.lastIntel={hour:S.hour,loc:searchedLoc,amount:-2,source:"Field Search",reliability:"verified",note:msg};
    t.pressure+=8;addSuspicion(t,18,"field search");

@@ -1,17 +1,11 @@
-WARM // COLD 004.6.7 — MOBILE LAYOUT POLISH
+WARM // COLD 004.7.7 — GitHub Pages Package
 
-Gameplay is unchanged from 004.6.6.
+Upload/replace these files in the ROOT of the DagyrColgun/Warm-Cold repository:
+  index.html
+  manifest.webmanifest
+  sw.js
+  icon.svg
 
-Changes:
-- Small iPhone portrait controls compress instead of clipping.
-- HUD cells and button labels wrap safely on narrow screens.
-- Joysticks scale down on narrow and short Safari viewports.
-- iPhone SE / short portrait view receives extra compact sizing.
-- Landscape iPhone Safari uses a narrower control rail.
-- Safe-area padding remains active for notches/home indicator.
-- Android, tablet, and desktop behavior are otherwise unchanged.
-- PWA cache version bumped to 004.6.7.
+If README.txt already exists in the repository, it does not need to be replaced with this instruction file.
 
-GitHub Pages update:
-Replace the five files in the repository root with this package's files.
-Your existing Pages URL remains unchanged.
+004.7.7 is the approved stable baseline. The 004.8.x branch remains local development/testing.
